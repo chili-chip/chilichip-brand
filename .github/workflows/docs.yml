@@ -42,7 +42,10 @@ jobs:
       # Fails when a generated file is stale or a text colour is hard to read
       - run: python3 -m unittest discover tokens
 
-      - run: pip install -r docs/requirements.txt
+      - run: |
+          # Only PyPI releases older than 7 days, as Dependabot waits (chili-platform #199).
+          python -m pip install pip==26.3
+          python -m pip install --uploaded-prior-to P7D -r docs/requirements.txt
 
       # --strict fails on broken links and pages missing from the nav
       - run: mkdocs build --strict
